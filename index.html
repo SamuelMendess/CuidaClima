@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CuidaClima — Monitore seu impacto. Proteja o planeta.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- Fonts (from Zap IA design system) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Remix Icon -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com/3.4.5"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          display: ['Outfit', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          // CuidaClima brand
+          forest: '#1a4731',
+          forestDark: '#0f3322',
+          forestSoft: '#dcfce7',
+          leaf: '#16a34a',
+          leafLight: '#4ade80',
+          leafSoft: '#bbf7d0',
+          mist: '#f0fdf4',
+          amber: { 500: '#f59e0b' },
+          orange: { 600: '#ea580c' },
+          danger: { 500: '#dc2626' },
+          teal: { 700: '#0f4c75' },
+          ink: {
+            900: '#0b1f15',
+            700: '#1f2937',
+            500: '#475569',
+            400: '#64748b',
+            300: '#94a3b8',
+          },
+        },
+        boxShadow: {
+          soft: '0 4px 20px rgba(15, 51, 34, 0.06)',
+          lift: '0 12px 32px rgba(22, 163, 74, 0.16)',
+          card: '0 2px 12px rgba(15, 51, 34, 0.05)',
+          ring: '0 0 0 4px rgba(22, 163, 74, 0.12)',
+        },
+        borderRadius: {
+          'xl2': '20px',
+          'xl3': '28px',
+        },
+        keyframes: {
+          fadeIn: { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          pulse: { '0%,100%': { transform: 'scale(1)', opacity: 1 }, '50%': { transform: 'scale(1.15)', opacity: .75 } },
+          shimmer: { '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(100%)' } },
+        },
+        animation: {
+          fadeIn: 'fadeIn .45s cubic-bezier(.16,1,.3,1)',
+          pulseDot: 'pulse 2.6s ease-in-out infinite',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --forest: #1a4731;
+    --leaf: #16a34a;
+    --leaf-light: #4ade80;
+    --leaf-soft: #dcfce7;
+    --amber: #f59e0b;
+    --orange: #ea580c;
+    --danger: #dc2626;
+    --teal: #0f4c75;
+    --mist: #f0fdf4;
+    --ink-700: #1f2937;
+  }
+  html, body { background: var(--mist); color: var(--ink-700); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; }
+  .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero-grad { background: linear-gradient(135deg, #0f3322 0%, #1a4731 45%, #16a34a 100%); }
+  .alert-grad { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); }
+  .heat-grad { background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 60%, #fecaca 100%); }
+  .info-grad { background: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 100%); }
+  .leaf-grad { background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%); }
+  .thermo-grad { background: linear-gradient(90deg, #22c55e 0%, #84cc16 25%, #eab308 50%, #f59e0b 65%, #ea580c 80%, #dc2626 100%); }
+
+  /* Card baseline — use background-color (not the shorthand) so .leaf-grad / .hero-grad etc can still apply their background-image */
+  .cc-card { background-color: #fff; border: 1px solid #dcfce7; border-radius: 20px; box-shadow: 0 2px 12px rgba(15,51,34,0.05); transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, border-color .35s; }
+  .cc-card:hover { border-color: #bbf7d0; box-shadow: 0 12px 32px rgba(22,163,74,0.10); transform: translateY(-2px); }
+  .cc-card-flat { background-color: #fff; border: 1px solid #dcfce7; border-radius: 20px; }
+
+  /* Micro labels */
+  .eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Sidebar drawer (mobile) */
+  .drawer { transform: translateX(-100%); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+  .drawer.open { transform: translateX(0); }
+
+  /* Range slider (verde) */
+  input[type=range].cc-range { -webkit-appearance: none; appearance: none; height: 6px; background: #dcfce7; border-radius: 999px; outline: none; }
+  input[type=range].cc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 999px; background: #16a34a; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(22,163,74,0.4); cursor: pointer; }
+  input[type=range].cc-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 999px; background: #16a34a; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(22,163,74,0.4); cursor: pointer; }
+
+  /* Form inputs */
+  .cc-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #dcfce7; background: #fff; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+  .cc-input:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.12); }
+
+  /* Checkbox */
+  .cc-check { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #d1fae5; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; flex-shrink: 0; }
+  .cc-check.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+  /* Mark active/applied dica card */
+  .cc-applied { background: #f0fdf4; border-color: #bbf7d0; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a4731; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14px; box-shadow: 0 12px 32px rgba(15,51,34,0.25); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 100; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Print */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; }
+    .cc-card { box-shadow: none !important; border: 1px solid #e5e7eb !important; break-inside: avoid; }
+    .page-relatorio { padding: 0 !important; }
+    main { padding: 0 !important; }
+  }
+
+  /* Recharts tooltip override */
+  .recharts-default-tooltip { border-radius: 12px !important; border: 1px solid #dcfce7 !important; box-shadow: 0 8px 24px rgba(15,51,34,0.08) !important; }
+
+  /* Page fade in */
+  .page-enter { animation: fadeIn .45s cubic-bezier(.16,1,.3,1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<!-- React + Babel + Recharts -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Component & page modules -->
+<script type="text/babel" src="lib/data.jsx"></script>
+<script type="text/babel" src="lib/ui.jsx"></script>
+<script type="text/babel" src="components/navbar.jsx"></script>
+<script type="text/babel" src="pages/home.jsx"></script>
+<script type="text/babel" src="pages/consumo.jsx"></script>
+<script type="text/babel" src="pages/calculadora.jsx"></script>
+<script type="text/babel" src="pages/alertas.jsx"></script>
+<script type="text/babel" src="pages/dicas.jsx"></script>
+<script type="text/babel" src="pages/relatorio.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
